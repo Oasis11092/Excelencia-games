@@ -28,21 +28,26 @@ if(window.__pronto)finish();else window.__fechaCarregar=finish;
 })();
 </script>
 <canvas id="cv" aria-label="Jogo Macaco na Selva em 3D"></canvas>
-<div id="hud" hidden><div id="placa"><div id="pts">0 m</div><div id="rec"></div><div id="energia"><i id="enB"></i><span>Arrancada</span></div><div id="pw"></div></div><div id="ban">🍌 0</div><button id="pausa" type="button" aria-label="Pausar">II</button><div id="dica"></div></div>
+<div id="hud" hidden><div id="placa"><div id="pts">0 m</div><div id="rec"></div><div id="energia"><i id="enB"></i><span>Arrancada</span></div><div id="pw"></div></div><div id="ban">🍌 0</div><div id="trilha" hidden><i id="trB"></i><b id="trM">🐵</b><span>🏁</span></div><button id="pausa" type="button" aria-label="Pausar">II</button><div id="dica"></div></div>
 <div id="perigo"></div><div id="faixa" aria-live="polite"></div>
 <div class="pad" id="padR" hidden><div id="bDash" role="button" aria-label="Arrancada">⚡</div></div>
-<section id="titulo" class="tela" hidden><h1><small>Macaco na</small>Selva <em>3D</em></h1><div class="painel"><button class="grd" id="jogar" type="button">Correr!</button>
+<section id="titulo" class="tela" hidden><h1><small>Macaco na</small>Selva <em>3D</em></h1><div class="painel"><button class="grd" id="jogar" type="button">Jogar</button>
+ <div class="lin mini"><button type="button" id="semFim">♾️ Corrida sem fim</button></div>
  <div class="lin mini"><button type="button" id="bMac">🐵 <span id="nMac">Banzé</span></button><button type="button" id="bComo">Como joga</button><button type="button" id="bRank">🏆 Ranking</button></div>
  <div class="lin mini"><button type="button" id="bQ">✨ Gráficos: <span id="nQ">Bom</span></button><button type="button" id="bSom" aria-label="Som">🔊</button></div><a id="hubLink" href="../quarto.html">← Voltar ao quarto</a></div></section>
+<section id="escolha" class="tela cheia" hidden><h2>Escolha a fase <small id="totE"></small></h2><div id="grF"></div><button type="button" data-volta>Voltar</button></section>
+<section id="passou" class="tela" hidden><h1 id="psT"></h1><div class="painel"><div id="psE" class="es"></div><ul id="psL"></ul><p id="psI"></p><div class="lin"><button class="grd" type="button" id="psP"></button></div><div class="lin"><button type="button" id="psD">De novo</button><button type="button" id="psF">Fases</button></div></div></section>
+<div id="abre" hidden></div>
 <section id="macacos" class="tela cheia" hidden><h2>Escolha o seu macaco</h2><div id="grade"></div><button class="grd" type="button" data-volta>Pronto</button></section>
 <section id="como" class="tela cheia" hidden><h2>Como joga</h2><ul>
  <li>O macaco foge sozinho da avalanche de cocos. <b>Toque</b> (ou espaço) para pular e <b>segure</b> para ir mais alto. No ar, toque de novo para um <b>segundo pulo</b>.</li>
+ <li>São <b>8 fases</b>, da mata ao vulcão. Cada uma tem <b>3 estrelas</b>: chegar, pegar as bananas e não tropeçar.</li>
  <li><b>Cipó:</b> encostou, ele agarra. Toque para soltar e voar para a frente.</li>
  <li><b>Arrancada ⚡:</b> as bananas enchem a barra. Cheia, aperte ⚡, arraste para a direita ou use a seta →. Ela quebra tudo.</li>
  <li><b>Javali:</b> corre mais e quebra pedras. <b>Arara:</b> toque para bater asas e voar. <b>Folha:</b> segure no ar para planar.</li>
  <li>Não caia no rio. Tropeçar em pedra ou tronco deixa a avalanche chegar perto!</li></ul><button class="grd" type="button" data-volta>Entendi</button></section>
 <section id="rank" class="tela cheia" hidden><h2>Ranking deste aparelho</h2><ol id="lista"></ol><button class="grd" type="button" data-volta>Voltar</button></section>
-<section id="parado" class="tela cheia" hidden><h2>Pausa</h2><button class="grd" type="button" id="bCont">Continuar</button><button type="button" id="bRec">Recomeçar</button><button type="button" id="bSair">Sair</button></section>
+<section id="parado" class="tela cheia" hidden><h2>Pausa</h2><button class="grd" type="button" id="bCont">Continuar</button><button type="button" id="bRec">Recomeçar</button><button type="button" id="bFases">Fases</button><button type="button" id="bSair">Sair</button></section>
 <section id="fim" class="tela" hidden><h1 id="fimT">Fim de jogo</h1><div class="painel"><div id="nota">0</div><p id="fimI"></p><form id="nick" hidden><label for="nickIn">Seu apelido no ranking</label><div class="lin"><input id="nickIn" maxlength="10" autocomplete="off"><button type="submit">Salvar</button></div></form><div class="lin"><button class="grd" type="button" id="bDeNovo">De novo</button><button type="button" id="bMenu">Menu</button></div></div></section>
 <script src="../config.js"></script><script src="macacada.js"></script><script type="module" src="jogo.js"></script>
 </body></html>
