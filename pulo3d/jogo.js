@@ -43,7 +43,7 @@ function gen() {
   }
 }
 function reset() { plats.forEach(solP); bans.forEach(solB); bees.forEach(solA); P = { x: W / 2, y: START, vx: 0, vy: -JUMP * .9, face: 1, dmg: 0, sq: 1, dead: 0, giro: Math.PI, topo: 0 }; plats = [{ x: -20, y: START, w: W + 40, t: "ground", on: true }]; bees = []; bans = []; camY = START + 100 - Hv; maxH = 0; bananas = 0; banMile = 0; miles = [100, 300, 600, 1000, 1500, 2000, 3000, 5000]; genY = START; lastType = "norm"; beeNext = START - 3800; clock = 0; tFim = 0; tremor = 0; camI = true; gen(); }
-function bounce(v) { P.vy = -v; P.sq = .75; } function die() { if (P.dead) return; P.dead = 1; P.vy = -300; Som.toca("triste"); Som.toca("dor"); Som.parar(); tremor = .6; if (navigator.vibrate) try { navigator.vibrate(120); } catch (e) { } }
+function bounce(v) { P.vy = -v; P.sq = .75; } function die() { if (P.dead) return; P.dead = 1; P.vy = -300; Som.toca("perder"); Som.toca("dor"); Som.parar(); tremor = .6; if (navigator.vibrate) try { navigator.vibrate(120); } catch (e) { } }
 function regras(dt) {
   clock += dt; const auto = st === "titulo"; let dir = P.dead ? 0 : auto ? 0 : keys.r - keys.l; if (auto) { P.vx = 0; const al = plats.filter(p => p.t !== "ground" && p.y < START - 40 && p.y > START - 200)[0]; void al; } if (dir) P.face = dir; P.vx += (dir * 430 - P.vx) * Math.min(1, dt * 10); P.x += P.vx * dt; if (P.x < -30) P.x = W + 30; if (P.x > W + 30) P.x = -30;
   const py = P.y; P.vy += GRAV * dt; P.y += P.vy * dt; P.sq += (1 - P.sq) * Math.min(1, dt * 10);
@@ -54,7 +54,7 @@ function regras(dt) {
   bans.forEach(b => { if (!b.got && !P.dead && Math.abs(P.x - b.x) < 34 && b.y > P.y - 90 && b.y < P.y + 10) { b.got = 1; bananas++; Som.toca("banana"); puff(b.x, b.y, 8, OU, 4); checkBan(); } });
   const alvo = P.y - Hv * .42; if (alvo < camY) camY += (alvo - camY) * Math.min(1, dt * 8); maxH = Math.max(maxH, START - P.y); const m = Math.floor(maxH / 10); if (miles.length && m >= miles[0]) { aviso(miles.shift().toLocaleString("pt-BR") + " metros!"); Som.toca("marca"); } if (rec > 0 && m > rec && !bateuRec) { bateuRec = true; aviso("Novo recorde!"); Som.toca("estrela"); }
   gen(); const lim = camY + Hv; plats = plats.filter(p => { if (p.y < lim + 120) return true; solP(p); return false; }); bans = bans.filter(b => { if (b.y < lim + 100 && !b.got) return true; solB(b); return false; }); bees = bees.filter(b => { if (b.y < lim + 100) return true; solA(b); return false; });
-  if (P.y > lim + 80) { if (!P.dead) { Som.toca("triste"); Som.parar(); } st = "caiu"; tFim = 0; }
+  if (P.y > lim + 80) { if (!P.dead) { Som.toca("perder"); Som.parar(); } st = "caiu"; tFim = 0; }
 }
 function passo(dt) { t += dt; tremor = Math.max(0, tremor - dt * 1.6); if (st === "joga" || st === "titulo") regras(dt); else if (st === "caiu") { tFim += dt; if (tFim > .4) acabou(); } }
 

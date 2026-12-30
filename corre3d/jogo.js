@@ -65,7 +65,7 @@ function age(a) {
 }
 function protege() { if (P.inv > 0) return true; if (P.esc) { P.esc = 0; P.inv = 1.3; Som.toca("escudo"); aviso("O escudo salvou!"); estouro(P.x, P.y + 1, -P.d, ["#6fe4ff", "#ffffff"], 16); return true; } return false; }
 function tropeca() { if (protege()) return; tremor(.4); Som.toca("batida"); if (P.trop > 0) { acaba(true); return; } P.trop = 6.5; P.inv = .9; P.v *= .68; Som.toca("onca"); aviso("A onça está vindo!"); if (navigator.vibrate) try { navigator.vibrate(90); } catch (e) { } }
-function acaba(o) { if (st !== "corre") return; pego = o; st = "bateu"; tFim = 0; tremor(.7); Som.toca(o ? "onca" : "batida"); Som.toca("rodar"); Som.parar(); estouro(P.x, P.y + 1, -P.d - .5, ["#ffffff", "#ffd23f", "#ff7a1a"], 22); if (navigator.vibrate) try { navigator.vibrate(180); } catch (e) { } P.v = 0; P.vy = o ? 0 : 5; }
+function acaba(o) { if (st !== "corre") return; pego = o; st = "bateu"; tFim = 0; tremor(.7); Som.toca(o ? "onca" : "batida"); Som.toca("perder"); Som.parar(); estouro(P.x, P.y + 1, -P.d - .5, ["#ffffff", "#ffd23f", "#ff7a1a"], 22); if (navigator.vibrate) try { navigator.vibrate(180); } catch (e) { } P.v = 0; P.vy = o ? 0 : 5; }
 
 /* ---------- corrida ---------- */
 function corrida(dt) {

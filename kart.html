@@ -30,7 +30,7 @@ if(document.readyState==="complete")finish();else addEventListener("load",finish
 <canvas id="cv" aria-label="Corrida de kart em 3D"></canvas><div id="vento"></div>
 <div id="hud" hidden>
  <div id="pos"><b id="posN">1</b><span id="posS">º</span></div>
- <div id="info"><div id="volta">Volta 1/3</div><div id="ban">🍌 0</div><div id="tempo">0:00</div></div>
+ <div id="info"><div id="volta">Volta 1/2</div><div id="ban">🍌 0</div><div id="tempo">0:00</div></div>
  <canvas id="mapa" width="220" height="220" aria-hidden="true"></canvas>
  <button id="pausa" type="button" aria-label="Pausar">II</button>
  <button id="item" type="button" aria-label="Usar item"><span id="itemI"></span></button>
@@ -43,7 +43,7 @@ if(document.readyState==="complete")finish();else addEventListener("load",finish
  <div class="painel">
   <div class="lin" id="pistas" role="group" aria-label="Pista"></div>
   <div class="lin mini" id="niveis" role="group" aria-label="Dificuldade"></div>
-  <button class="grd" id="correr" type="button">Correr!</button>
+  <div class="lin dois"><button class="grd" id="correr" type="button">Correr!</button><button class="grd jun" id="bJunto" type="button">Correr junto</button></div>
   <div class="lin mini"><button type="button" id="bMac">🐵 <span id="nMac">Banzé</span></button><button type="button" id="bComo">Como joga</button><button type="button" id="bRank">🏆 Ranking</button></div>
   <div class="lin mini"><button type="button" id="bQ">✨ Gráficos: <span id="nQ">Bom</span></button><button type="button" id="bSom" aria-label="Som">🔊</button></div>
   <a id="hubLink" href="../quarto.html">← Voltar ao quarto</a>
@@ -55,9 +55,14 @@ if(document.readyState==="complete")finish();else addEventListener("load",finish
  <li><b>Segure</b> para o lado da curva até soltar faíscas. Quando <b>soltar o dedo</b>, vem o turbo!</li>
  <li>Quebre as caixas para ganhar um item e toque no <b>botão redondo</b> para usar (ou barra de espaço).</li>
  <li>🍌 casca, 🥥 coco que persegue, 🚀 turbo, 🛡️ escudo e ⭐ banana dourada.</li>
- <li>As setas do chão e as rampas dão velocidade. A grama segura o kart.</li></ul><button class="grd" type="button" data-volta>Entendi</button></section>
+ <li>As setas do chão e as rampas dão velocidade. A grama segura o kart.</li>
+ <li>No <b>abismo</b>, chegue com velocidade para pular a ponte quebrada.</li></ul><button class="grd" type="button" data-volta>Entendi</button></section>
 <section id="rank" class="tela cheia" hidden><h2>Ranking deste aparelho</h2><ol id="lista"></ol><button class="grd" type="button" data-volta>Voltar</button></section>
-<section id="parado" class="tela cheia" hidden><h2>Pausa</h2><button class="grd" type="button" id="bCont">Continuar</button><button type="button" id="bRec">Recomeçar</button><button type="button" id="bSair">Sair da corrida</button></section>
+<section id="parado" class="tela cheia" hidden><h2 id="paradoT">Pausa</h2><button class="grd" type="button" id="bCont">Continuar</button><button type="button" id="bRec">Recomeçar</button><button type="button" id="bSair">Sair da corrida</button></section>
+<section id="salas" class="tela cheia" hidden><h2>Correr junto</h2><div class="painel"><div id="jLista"></div><button class="grd" type="button" id="jCria">Criar uma sala</button>
+ <form id="jForm"><label for="jCod">Ou entre com o código do amigo</label><div class="lin"><input id="jCod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button type="submit">Entrar</button></div></form><p class="msg" id="jMsg" role="status"></p><button type="button" id="jSai">Voltar</button></div></section>
+<section id="sala" class="tela cheia" hidden><div class="painel"><p class="cod">Código da sala <b id="sCod">ABCD</b></p><div id="sGente"></div><div class="lin" id="sPistas" role="group" aria-label="Pista"></div><label class="cx"><input type="checkbox" id="sBots" checked> Completar com macacos do jogo</label>
+ <button class="grd" type="button" id="sVai">Começar!</button><p class="msg" id="sEsp"></p><p class="msg" id="sMsg" role="status"></p><div class="lin mini"><button type="button" id="sMac">🐵 Trocar macaco</button><button type="button" id="sSai">Sair da sala</button></div></div></section>
 <section id="fim" class="tela" hidden><h1 id="fimT">1º lugar!</h1><div class="painel"><ol id="chegada"></ol><p id="fimI"></p>
  <form id="nick" hidden><label for="nickIn">Seu apelido no ranking</label><div class="lin"><input id="nickIn" maxlength="12" autocomplete="off"><button type="submit">Salvar</button></div></form>
  <div class="lin"><button class="grd" type="button" id="bDeNovo">Outra vez</button><button type="button" id="bMenu">Trocar pista</button></div></div></section>
