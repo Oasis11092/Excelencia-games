@@ -83,5 +83,44 @@ button{font:inherit;color:var(--cla);cursor:pointer;touch-action:manipulation;bo
 #quemL{display:grid;grid-auto-rows:max-content;align-content:start;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:56vh;overflow:auto;padding:3px}#quemL button{display:grid;justify-items:center;gap:2px;padding:5px 3px 7px;background:#fff6dd;color:var(--tin);border-color:#b98a4e;box-shadow:0 3px 0 #b98a4e;font-size:15px}#quemL img{width:74px;height:74px}#quemL [aria-pressed=true]{background:#ffd766}
 @media (max-width:720px){.passeio #resumo{display:none}}
 
+/* ===== MODO CELULAR: tudo menor, e na hora de construir só fica a casa e uma barrinha ===== */
+.cel{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+.cel button{box-shadow:inset 0 1px 0 rgba(255,220,160,.28),0 2px 0 var(--esc)}
+.cel #topo{gap:5px;padding:calc(5px + var(--st)) calc(6px + var(--sr)) 0 calc(6px + var(--sl))}
+.cel .placa{min-height:38px;padding:2px 9px;gap:7px;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,220,160,.25),0 2px 0 var(--esc)}
+.cel #bolsa b{font-size:17px}.cel #bolsa span{font-size:15px}
+.cel #tempo{padding:2px 5px 6px 9px}.cel #tempo>div:first-child{min-width:54px}.cel #tempo b{font-size:13px}.cel #tempo #hora{font-size:12px;letter-spacing:-.2px}.cel #tempo::after{left:9px;right:9px;bottom:2px;height:3px}
+.cel #vels{gap:3px}.cel #vels button{min-width:34px;min-height:32px;padding:0 4px;font-size:13px}.cel #v4{display:none}
+.cel #bMenu{width:42px;min-height:38px;height:38px;font-size:18px}
+.cel #resumo{position:fixed;left:calc(6px + var(--sl));top:calc(49px + var(--st));min-height:28px;padding:1px 9px;gap:9px;font-size:12px}.cel #resumo b{font-size:14px}.cel #resumo .so{display:none}
+.cel #metaC{left:calc(6px + var(--sl));top:calc(83px + var(--st));width:190px}.cel #metaC.fechado{width:auto}.cel #metaT{width:auto;min-height:34px;padding:3px 10px;font-size:14px}.cel #metas{padding:5px 10px;margin-top:4px}.cel #metas li{font-size:12px;padding:3px 0 8px}
+.cel #andares{left:calc(6px + var(--sl));top:calc(124px + var(--st));gap:5px}.cel #andares button{min-height:36px;padding:3px 10px;font-size:13px}.cel #metaC:not(.fechado)~#andares{display:none}
+.cel #lado{right:calc(6px + var(--sr));top:calc(50px + var(--st));gap:5px}.cel #lado button{width:40px;height:38px;min-height:38px;font-size:17px}.cel #zM,.cel #zm{display:none}
+.cel #base{gap:5px;padding:0 calc(6px + var(--sr)) calc(5px + var(--sb)) calc(6px + var(--sl))}
+.cel #cats{gap:4px;padding:4px;border-radius:11px;box-shadow:0 3px 9px rgba(0,0,0,.3)}.cel #cats button{min-width:52px;min-height:42px;padding:3px 5px;font-size:11px;border-radius:8px}.cel #cats .ic{display:block;font-size:17px;line-height:1.1}
+.cel #catalogo{border-width:2px;border-radius:11px}.cel #cartoes{gap:5px;padding:5px;scrollbar-width:none}
+.cel .cartao{flex:0 0 80px;padding:2px 3px 4px;font-size:11px;border-radius:8px}.cel .cartao img,.cel .cartao .emo{width:46px;height:46px;font-size:28px}.cel .cartao .nm{min-height:25px}.cel .cartao .sb{font-size:10.5px}.cel .cartao .pr{font-size:12.5px}.cel .cartao .sel{font-size:17px}
+.cel #bEu{min-height:38px;padding:3px 12px;font-size:14px}
+.cel #ferr{gap:6px;padding:4px 5px 4px 11px;border-width:2px;border-radius:12px;font-size:14px}.cel #ferr>div:first-child{margin-right:2px;min-width:0;max-width:210px}.cel #ferr b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cel #ferr span{font-size:11.5px;line-height:1.15}.cel #ferr button{min-height:42px;padding:4px 11px;white-space:nowrap;flex:none}.cel #fOk{min-width:78px}
+.cel #sel{flex-direction:column;align-items:stretch;gap:5px;padding:6px 7px;border-width:2px;border-radius:12px;width:min(100%,430px)}.cel #sel>div:first-child{margin:0 40px 0 4px;max-width:none}.cel #sel b{font-size:15px}.cel #sel span{font-size:12px;line-height:1.25}.cel #sel .bts{gap:4px}.cel #sel .bts button{flex:1 1 auto;min-height:38px;padding:2px 7px;font-size:12.5px}.cel #sel{position:relative}.cel #sel #sX{position:absolute;right:6px;top:5px;flex:none;width:36px;min-height:32px;padding:0}
+.cel #aviso{top:calc(54px + var(--st));font-size:13px;padding:5px 12px;border-radius:10px;max-width:62vw}.cel #etq{font-size:13px;padding:2px 8px}.cel #salvo{bottom:calc(58px + var(--sb));font-size:11px}
+.cel .balao{width:34px;height:34px}.cel .balao i{inset:4px}.cel .balao span{font-size:17px}.cel .balao.dois,.cel .balao.falta.n2{width:50px}.cel .balao.dois span,.cel .balao.falta span{font-size:15px}.cel .balao.falta.n3{width:64px}.cel .sobe{font-size:16px}
+.cel #nome{padding:4px 10px 5px;border-width:2px;max-width:180px}.cel #nome b{font-size:15px}.cel #nome span{font-size:12px}
+/* construindo ou com um móvel escolhido: some tudo que atrapalha */
+.cel.obra #cats,.cel.obra #catalogo,.cel.obra #resumo,.cel.obra #metaC,.cel.obra #andares,.cel.obra #baloes,.cel.obra #salvo{display:none}
+.cel:has(#sel:not([hidden])) #cats,.cel:has(#catalogo:not([hidden])) #metaC,.cel:has(#catalogo:not([hidden])) #resumo{display:none}
+.cel:has(#catalogo:not([hidden])) #andares{top:calc(52px + var(--st))}
+/* deitado */
+.cel.deitado #resumo{position:static;min-height:38px}.cel.deitado #metaC{top:calc(50px + var(--st))}.cel.deitado #andares{top:calc(90px + var(--st))}.cel.deitado:has(#catalogo:not([hidden])) #andares{top:calc(50px + var(--st))}
+.cel.deitado #lado{grid-template-columns:repeat(3,auto)}.cel.deitado #cats button{min-height:36px;min-width:58px;padding:1px 6px}.cel.deitado #cats .ic{font-size:14px;line-height:1.05}
+.cel.deitado .cartao{flex:0 0 auto;min-width:112px;max-width:150px;min-height:48px;grid-template-columns:40px 1fr;column-gap:5px;justify-items:start;align-content:center;align-items:center;padding:2px 7px 3px 3px}.cel.deitado .cartao img,.cel.deitado .cartao .emo{grid-column:1;grid-row:1/4;width:40px;height:40px;font-size:25px}.cel.deitado .cartao>span:not(.emo):not(.sel){grid-column:2;text-align:left}.cel.deitado .cartao .nm{min-height:0;line-height:1.05}.cel.deitado .cartao .sel{right:auto;left:27px;top:1px;font-size:14px}
+.cel.deitado #bEu{position:fixed;right:calc(6px + var(--sr));bottom:calc(58px + var(--sb))}
+.cel.deitado #sel{flex-direction:row;align-items:center;width:auto;max-width:100%}.cel.deitado #sel>div:first-child{margin:0 6px 0 4px;max-width:270px}.cel.deitado #sel .bts button{white-space:nowrap}.cel.deitado #sel #sX{position:static}
+/* andar pela casa e janelas */
+.cel #eTopo{top:calc(50px + var(--st));right:calc(6px + var(--sr));gap:5px}.cel #eTopo button{min-width:42px;min-height:38px;font-size:15px}.cel #eAcao{min-height:50px;font-size:16px;padding:5px 14px;bottom:calc(20px + var(--sb))}.cel #eLarga{min-height:40px;font-size:14px;bottom:calc(84px + var(--sb))}
+.cel.deitado #joy{left:calc(82px + var(--sl));top:calc(100% - 82px - var(--sb));width:104px;height:104px;margin:-52px 0 0 -52px}.cel.deitado #joy i{inset:28px}
+.cel .jan{padding:12px;gap:7px}.cel .jan h1,.cel .jan h2{font-size:23px}.cel .papel{font-size:14px;padding:9px 13px;line-height:1.35}.cel .grd{font-size:19px;min-height:46px}.cel #fdL li{font-size:15px;padding:3px 0}.cel #fdL b{font-size:16px}
+.cel.deitado #menu{grid-template-columns:1fr 1fr;width:min(94vw,640px)}.cel.deitado #menu h2,.cel.deitado #menu .papel,.cel.deitado #menu .grd{grid-column:1/3}
+
 .volta{display:block;text-align:center;padding:10px 14px;color:#ffe9c4;font-weight:800;text-decoration:none;text-shadow:0 1px 3px #000a}
 #menu .volta{color:inherit;text-shadow:none;text-decoration:underline}
