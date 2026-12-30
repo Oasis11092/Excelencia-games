@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><base href="quarto/"><title>Quarto da Macacada</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b0e18">
+<link rel="icon" href="../favicon-64.png"><link rel="apple-touch-icon" href="../icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<canvas id="cv" aria-label="Quarto em 3D com os jogos da Macacada"></canvas>
+<div id="topo"><div class="ban" title="Suas bananas">🍌 <b id="ban">0</b></div><div class="dir"><a class="ini" href="../index.html#menu" aria-label="Menu do clube">🏠</a><button type="button" id="bLuz" aria-label="Acender ou apagar a luz">💡</button><button type="button" id="bSom" aria-label="Som">🔊</button></div></div>
+<button type="button" id="dica" hidden></button>
+<div id="mira"></div><div id="joy"><i></i></div>
+<div id="base"><button type="button" id="bFacil">📱 Modo fácil</button><button type="button" id="bJogos">🎮 Jogos</button><button type="button" id="bDecora">🎨 Decorar</button></div>
+<div id="facil"><div id="flut"><button type="button" id="bAndar">🚶 Andar</button><button type="button" id="bDeco2">🎨 Decorar</button></div><div id="cartoes"><h2 id="cTit"></h2><div id="trilho"></div></div><nav id="abasF" aria-label="Lugares do quarto"></nav></div>
+<section id="painel" hidden><button type="button" id="pAnt" aria-label="Jogo anterior">◀</button><div class="meio"><h2 id="pNome"></h2><p id="pTxt"></p><div id="pLista"></div><small id="pAviso"></small><div class="lin"><button type="button" id="pSai">Voltar</button><button type="button" id="pJoga">Jogar</button></div></div><button type="button" id="pProx" aria-label="Próximo jogo">▶</button></section>
+<section id="loja" hidden><div class="cab"><div id="abas"></div><button type="button" id="lojaX" aria-label="Fechar a decoração">✕</button></div><div id="itens"></div><div id="lojaPe" hidden><span id="peTxt"></span><button type="button" id="peOk">Comprar</button></div></section>
+<section id="lista" hidden><header><h2>Todos os jogos</h2><button type="button" id="lFecha" aria-label="Fechar">✕</button></header><div id="grade"></div></section>
+<div id="aviso" role="status"></div><div id="some"></div>
+<div id="carrega"><img src="../icone-180.png" alt="" width="96" height="96"><p>Arrumando o quarto...</p></div>
+<script>(function(){var c=document.createElement("canvas"),g=null;try{g=c.getContext("webgl2")}catch(e){}if(!g)location.replace("../index.html#lista")})()</script><script src="../config.js"></script><script src="macacada.js"></script><script type="module" src="quarto.js"></script>
+</body></html>
